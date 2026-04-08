@@ -486,12 +486,63 @@
 </div>
 
 <style>
-	:global(body) {
-		min-height: 100vh;
-		background:
+	:global(html) {
+		color-scheme: light dark;
+	}
+
+	:global(:root) {
+		--app-bg:
 			radial-gradient(circle at 15% 15%, #c2ffd7 0%, transparent 45%),
 			radial-gradient(circle at 85% 0%, #c9e2ff 0%, transparent 48%),
 			linear-gradient(135deg, #f5f7fb 0%, #eaf0f9 100%);
+		--text-main: #1b2430;
+		--text-subtle: #3f4a5c;
+		--surface: rgba(255, 255, 255, 0.84);
+		--surface-strong: rgba(255, 255, 255, 0.7);
+		--surface-input: #ffffff;
+		--border: rgba(66, 95, 137, 0.2);
+		--border-strong: #95a7be;
+		--focus: #2f6ad9;
+		--card-shadow: 0 12px 30px rgba(38, 60, 94, 0.12);
+		--btn-primary: #2f6ad9;
+		--btn-secondary: #253650;
+		--btn-success: #115e45;
+		--btn-text: #ffffff;
+		--status-text: #1b4d3e;
+		--status-bg: #e3f5ee;
+		--status-border: #b7e5d5;
+		--canvas-shadow: 0 8px 22px rgba(19, 32, 51, 0.2);
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:global(:root) {
+			--app-bg:
+				radial-gradient(circle at 15% 15%, rgba(71, 122, 97, 0.38) 0%, transparent 48%),
+				radial-gradient(circle at 85% 0%, rgba(53, 85, 133, 0.4) 0%, transparent 52%),
+				linear-gradient(135deg, #0f1624 0%, #111a2b 52%, #0d1421 100%);
+			--text-main: #e6ecf8;
+			--text-subtle: #b5c2dc;
+			--surface: rgba(15, 25, 43, 0.82);
+			--surface-strong: rgba(13, 23, 38, 0.74);
+			--surface-input: #0f192b;
+			--border: rgba(146, 171, 212, 0.26);
+			--border-strong: #4e6389;
+			--focus: #7aa2ff;
+			--card-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+			--btn-primary: #4a7dff;
+			--btn-secondary: #2f446a;
+			--btn-success: #1e7c5f;
+			--btn-text: #f5f8ff;
+			--status-text: #c6f4e5;
+			--status-bg: rgba(20, 74, 59, 0.68);
+			--status-border: rgba(86, 171, 143, 0.5);
+			--canvas-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+		}
+	}
+
+	:global(body) {
+		min-height: 100vh;
+		background: var(--app-bg);
 	}
 
 	.page {
@@ -499,7 +550,7 @@
 		margin: 0 auto;
 		padding: 2rem 1rem 2.6rem;
 		font-family: 'Trebuchet MS', 'Verdana', sans-serif;
-		color: #1b2430;
+		color: var(--text-main);
 	}
 
 	.hero {
@@ -517,7 +568,7 @@
 	.hero p {
 		margin: 0;
 		font-size: 1.05rem;
-		color: #3f4a5c;
+		color: var(--text-subtle);
 	}
 
 	.uploader {
@@ -527,16 +578,16 @@
 		align-items: center;
 		gap: 0.8rem 1rem;
 		margin-bottom: 1.2rem;
-		border: 2px dashed #95a7be;
-		background: rgba(255, 255, 255, 0.7);
+		border: 2px dashed var(--border-strong);
+		background: var(--surface-strong);
 		border-radius: 14px;
 		padding: 1.25rem;
 		transition: border-color 150ms ease, transform 150ms ease, background 150ms ease;
 	}
 
 	.uploader.dragging {
-		border-color: #2f6ad9;
-		background: rgba(218, 232, 255, 0.82);
+		border-color: var(--focus);
+		background: color-mix(in srgb, var(--surface-strong) 72%, var(--focus) 28%);
 		transform: scale(1.01);
 	}
 
@@ -544,12 +595,13 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		padding: 0.7rem 1.2rem;
+		padding: 0.72rem 1.24rem;
 		border-radius: 10px;
-		background: #2f6ad9;
-		color: #ffffff;
+		background: var(--btn-primary);
+		color: var(--btn-text);
 		font-weight: 700;
 		cursor: pointer;
+		line-height: 1.1;
 	}
 
 	.upload-btn input {
@@ -558,7 +610,7 @@
 
 	.hint {
 		font-size: 0.95rem;
-		color: #55657f;
+		color: var(--text-subtle);
 	}
 
 	.workspace {
@@ -569,10 +621,10 @@
 	}
 
 	.card {
-		background: rgba(255, 255, 255, 0.84);
-		border: 1px solid rgba(66, 95, 137, 0.2);
+		background: var(--surface);
+		border: 1px solid var(--border);
 		border-radius: 14px;
-		box-shadow: 0 12px 30px rgba(38, 60, 94, 0.12);
+		box-shadow: var(--card-shadow);
 	}
 
 	.controls {
@@ -595,30 +647,32 @@
 		font-size: 0.9rem;
 		font-weight: 700;
 		padding: 0.55rem 0.7rem;
-		border: 1px solid #c2d0e3;
+		border: 1px solid var(--border);
 		border-radius: 9px;
-		background: #ffffff;
+		background: var(--surface-input);
+		color: var(--text-main);
 	}
 
 	.toggle input {
-		accent-color: #2f6ad9;
+		accent-color: var(--focus);
 	}
 
 	label {
 		font-size: 0.85rem;
 		font-weight: 700;
 		letter-spacing: 0.02em;
-		color: #22324a;
+		color: var(--text-main);
 	}
 
 	textarea,
 	select,
 	input[type='color'] {
 		font: inherit;
-		border: 1px solid #c2d0e3;
+		color: var(--text-main);
+		border: 1px solid var(--border);
 		border-radius: 9px;
 		padding: 0.6rem 0.7rem;
-		background: #ffffff;
+		background: var(--surface-input);
 	}
 
 	textarea {
@@ -628,7 +682,7 @@
 
 	input[type='range'] {
 		width: 100%;
-		accent-color: #2f6ad9;
+		accent-color: var(--focus);
 	}
 
 	input[type='color'] {
@@ -665,25 +719,26 @@
 		font-weight: 700;
 		border: none;
 		border-radius: 10px;
-		padding: 0.68rem 0.8rem;
-		background: #2f6ad9;
-		color: #fff;
+		padding: 0.72rem 0.85rem;
+		background: var(--btn-primary);
+		color: var(--btn-text);
 		cursor: pointer;
+		min-height: 44px;
 	}
 
 	.btn.alt {
-		background: #253650;
+		background: var(--btn-secondary);
 	}
 
 	.btn.alt2 {
-		background: #115e45;
+		background: var(--btn-success);
 	}
 
 	.status {
 		font-size: 0.85rem;
-		color: #1b4d3e;
-		background: #e3f5ee;
-		border: 1px solid #b7e5d5;
+		color: var(--status-text);
+		background: var(--status-bg);
+		border: 1px solid var(--status-border);
 		border-radius: 9px;
 		padding: 0.55rem 0.65rem;
 	}
@@ -700,12 +755,13 @@
 		max-width: 100%;
 		height: auto;
 		border-radius: 6px;
-		box-shadow: 0 8px 22px rgba(19, 32, 51, 0.2);
+		box-shadow: var(--canvas-shadow);
 	}
 
 	@media (max-width: 1080px) {
 		.workspace {
 			grid-template-columns: 1fr;
+			gap: 0.85rem;
 		}
 
 		.controls {
@@ -718,6 +774,48 @@
 	}
 
 	@media (max-width: 760px) {
+		.page {
+			padding: 1rem 0.72rem 1.6rem;
+		}
+
+		.hero {
+			margin-bottom: 1rem;
+		}
+
+		h1 {
+			font-size: clamp(1.75rem, 8vw, 2.35rem);
+		}
+
+		.hero p {
+			font-size: 0.95rem;
+		}
+
+		.uploader {
+			justify-content: stretch;
+			gap: 0.7rem;
+			padding: 0.9rem;
+		}
+
+		.upload-btn {
+			width: 100%;
+			text-align: center;
+			padding: 0.86rem;
+		}
+
+		.hint {
+			width: 100%;
+			text-align: center;
+		}
+
+		.controls {
+			padding: 0.8rem;
+			gap: 0.72rem;
+		}
+
+		.preview {
+			padding: 0.6rem;
+		}
+
 		.two,
 		.three,
 		.four {
@@ -725,7 +823,9 @@
 		}
 
 		.actions {
-			flex-direction: column;
+			display: grid;
+			grid-template-columns: 1fr;
+			gap: 0.55rem;
 		}
 	}
 </style>
